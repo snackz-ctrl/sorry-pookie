@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-warm-ivory: #F8F0E7;
+    --color-blush-beige: #E8D5C4;
+    --color-deep-burgundy: #762E43;
+    --color-champagne-gold: #C6A58A;
+    --color-soft-rose: #D9A7AE;
+    --color-text-dark: #3C2930;
+    --color-text-muted: #806B70;
+    --glass-bg: rgba(255, 255, 255, 0.42);
+    --glass-border: rgba(255, 255, 255, 0.65);
+    --glass-glow: rgba(198, 165, 138, 0.28);
+  }
+
+  body {
+    background-color: var(--color-warm-ivory);
+    color: var(--color-text-dark);
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    selection-background-color: #D9A7AE;
+    selection-color: #3C2930;
+  }
+
+  h1, h2, h3, .font-serif-heading {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  .font-romantic-italic {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+  }
+}
+
+/* Glassmorphism styling */
+.glass-card {
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 10px 32px 0 rgba(118, 46, 67, 0.08), 0 1px 2px 0 rgba(198, 165, 138, 0.15);
+  border-radius: 24px;
+}
+
+.glass-card-interactive {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 8px 24px 0 rgba(118, 46, 67, 0.06);
+  border-radius: 24px;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-interactive:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.58);
+  border-color: #C6A58A;
+  box-shadow: 0 16px 36px 0 rgba(118, 46, 67, 0.12), 0 0 20px rgba(198, 165, 138, 0.25);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 14px rgba(118, 46, 67, 0.08);
+}
+
+/* Romantic button styles */
+.btn-burgundy {
+  background: #762E43;
+  color: #FFFFFF;
+  border: 1px solid rgba(198, 165, 138, 0.4);
+  box-shadow: 0 4px 18px rgba(118, 46, 67, 0.25);
+  transition: all 0.25s ease;
+}
+
+.btn-burgundy:hover {
+  background: #602235;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(118, 46, 67, 0.35), 0 0 12px rgba(198, 165, 138, 0.3);
+}
+
+.btn-burgundy:active {
+  transform: translateY(0);
+}
+
+.btn-gold-outline {
+  background: rgba(255, 255, 255, 0.5);
+  color: #762E43;
+  border: 1px solid #C6A58A;
+  box-shadow: 0 4px 14px rgba(198, 165, 138, 0.15);
+  transition: all 0.25s ease;
+}
+
+.btn-gold-outline:hover {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: #762E43;
+  transform: translateY(-2px);
+}
+
+/* Pulse glow animation */
+@keyframes heartGlow {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px rgba(217, 167, 174, 0.5));
+  }
+  50% {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 18px rgba(118, 46, 67, 0.7));
+  }
+}
+
+.animate-heart-glow {
+  animation: heartGlow 2.5s infinite ease-in-out;
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4s ease-in-out infinite;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
